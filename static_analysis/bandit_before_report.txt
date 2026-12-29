@@ -1,0 +1,191 @@
+Run started:2026-12-29 17:20:48.933290+00:00
+
+Test results:
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Low
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: C:\Users\hp\.gemini\antigravity\scratch\cybersecurity-projects\02-secure-coding-review\vulnerable_app\app.py:44:10
+43	    # SQL injection in LIKE clause.
+44	    sql = f"SELECT id, user_id, title, amount, category, status FROM expenses WHERE title LIKE '%{term}%'"
+45	    rows = [dict(r) for r in conn.execute(sql).fetchall()]
+
+--------------------------------------------------
+>> Issue: [B324:hashlib] Use of weak MD5 hash for security. Consider usedforsecurity=False
+   Severity: High   Confidence: High
+   CWE: CWE-327 (https://cwe.mitre.org/data/definitions/327.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b324_hashlib.html
+   Location: C:\Users\hp\.gemini\antigravity\scratch\cybersecurity-projects\02-secure-coding-review\vulnerable_app\auth.py:9:11
+8	    # Weak hash algorithm without per-user salt or key stretching.
+9	    return hashlib.md5(password.encode("utf-8")).hexdigest()
+10	
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: C:\Users\hp\.gemini\antigravity\scratch\cybersecurity-projects\02-secure-coding-review\vulnerable_app\auth.py:19:19
+18	    alphabet = string.ascii_letters + string.digits
+19	    return "".join(random.choice(alphabet) for _ in range(length))
+20	
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Low
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: C:\Users\hp\.gemini\antigravity\scratch\cybersecurity-projects\02-secure-coding-review\vulnerable_app\auth.py:26:12
+25	    # SQL injection via direct string formatting.
+26	    query = f"SELECT id, username, role, full_name, email FROM users WHERE username = '{username}' AND password_hash = '{pw_hash}'"
+27	    row = conn.execute(query).fetchone()
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'portal-dev-secret-2026-do-not-change'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: C:\Users\hp\.gemini\antigravity\scratch\cybersecurity-projects\02-secure-coding-review\vulnerable_app\config.py:4:13
+3	# Intentionally vulnerable configuration used for static analysis audit training.
+4	SECRET_KEY = "portal-dev-secret-2026-do-not-change"
+5	ADMIN_API_TOKEN = "sk_internal_9f8a7b6c5d4e3f2a1b0c"
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'sk_internal_9f8a7b6c5d4e3f2a1b0c'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: C:\Users\hp\.gemini\antigravity\scratch\cybersecurity-projects\02-secure-coding-review\vulnerable_app\config.py:5:18
+4	SECRET_KEY = "portal-dev-secret-2026-do-not-change"
+5	ADMIN_API_TOKEN = "sk_internal_9f8a7b6c5d4e3f2a1b0c"
+6	DATABASE_PATH = os.path.join(os.path.dirname(__file__), "portal.db")
+
+--------------------------------------------------
+>> Issue: [B104:hardcoded_bind_all_interfaces] Possible binding to all interfaces.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-605 (https://cwe.mitre.org/data/definitions/605.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b104_hardcoded_bind_all_interfaces.html
+   Location: C:\Users\hp\.gemini\antigravity\scratch\cybersecurity-projects\02-secure-coding-review\vulnerable_app\config.py:9:7
+8	DEBUG = True
+9	HOST = "0.0.0.0"
+10	PORT = 5050
+
+--------------------------------------------------
+>> Issue: [B324:hashlib] Use of weak MD5 hash for security. Consider usedforsecurity=False
+   Severity: High   Confidence: High
+   CWE: CWE-327 (https://cwe.mitre.org/data/definitions/327.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b324_hashlib.html
+   Location: C:\Users\hp\.gemini\antigravity\scratch\cybersecurity-projects\02-secure-coding-review\vulnerable_app\database.py:58:18
+57	    sample_users = [
+58	        ("admin", hashlib.md5(b"Admin@2026").hexdigest(), "admin", "Tariq Mahmood", "tariq@northgate-ops.local"),
+59	        ("sara", hashlib.md5(b"Welcome123").hexdigest(), "employee", "Sara Khalid", "sara@northgate-ops.local"),
+
+--------------------------------------------------
+>> Issue: [B324:hashlib] Use of weak MD5 hash for security. Consider usedforsecurity=False
+   Severity: High   Confidence: High
+   CWE: CWE-327 (https://cwe.mitre.org/data/definitions/327.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b324_hashlib.html
+   Location: C:\Users\hp\.gemini\antigravity\scratch\cybersecurity-projects\02-secure-coding-review\vulnerable_app\database.py:59:17
+58	        ("admin", hashlib.md5(b"Admin@2026").hexdigest(), "admin", "Tariq Mahmood", "tariq@northgate-ops.local"),
+59	        ("sara", hashlib.md5(b"Welcome123").hexdigest(), "employee", "Sara Khalid", "sara@northgate-ops.local"),
+60	        ("bilal", hashlib.md5(b"Bilal#99").hexdigest(), "employee", "Bilal Ahmed", "bilal@northgate-ops.local"),
+
+--------------------------------------------------
+>> Issue: [B324:hashlib] Use of weak MD5 hash for security. Consider usedforsecurity=False
+   Severity: High   Confidence: High
+   CWE: CWE-327 (https://cwe.mitre.org/data/definitions/327.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b324_hashlib.html
+   Location: C:\Users\hp\.gemini\antigravity\scratch\cybersecurity-projects\02-secure-coding-review\vulnerable_app\database.py:60:18
+59	        ("sara", hashlib.md5(b"Welcome123").hexdigest(), "employee", "Sara Khalid", "sara@northgate-ops.local"),
+60	        ("bilal", hashlib.md5(b"Bilal#99").hexdigest(), "employee", "Bilal Ahmed", "bilal@northgate-ops.local"),
+61	    ]
+
+--------------------------------------------------
+>> Issue: [B403:blacklist] Consider possible security implications associated with pickle module.
+   Severity: Low   Confidence: High
+   CWE: CWE-502 (https://cwe.mitre.org/data/definitions/502.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b403-import-pickle
+   Location: C:\Users\hp\.gemini\antigravity\scratch\cybersecurity-projects\02-secure-coding-review\vulnerable_app\utils.py:2:0
+1	import base64
+2	import pickle
+3	import subprocess
+
+--------------------------------------------------
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess
+   Location: C:\Users\hp\.gemini\antigravity\scratch\cybersecurity-projects\02-secure-coding-review\vulnerable_app\utils.py:3:0
+2	import pickle
+3	import subprocess
+4	import urllib.request
+
+--------------------------------------------------
+>> Issue: [B405:blacklist] Using xml.etree.ElementTree to parse untrusted XML data is known to be vulnerable to XML attacks. Replace xml.etree.ElementTree with the equivalent defusedxml package, or make sure defusedxml.defuse_stdlib() is called.
+   Severity: Low   Confidence: High
+   CWE: CWE-20 (https://cwe.mitre.org/data/definitions/20.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b405-import-xml-etree
+   Location: C:\Users\hp\.gemini\antigravity\scratch\cybersecurity-projects\02-secure-coding-review\vulnerable_app\utils.py:5:0
+4	import urllib.request
+5	import xml.etree.ElementTree as ET
+6	
+
+--------------------------------------------------
+>> Issue: [B602:subprocess_popen_with_shell_equals_true] subprocess call with shell=True identified, security issue.
+   Severity: High   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b602_subprocess_popen_with_shell_equals_true.html
+   Location: C:\Users\hp\.gemini\antigravity\scratch\cybersecurity-projects\02-secure-coding-review\vulnerable_app\utils.py:11:11
+10	    cmd = f"dir {target_folder}"
+11	    proc = subprocess.Popen(cmd, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+12	    stdout, stderr = proc.communicate(timeout=10)
+
+--------------------------------------------------
+>> Issue: [B301:blacklist] Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue.
+   Severity: Medium   Confidence: High
+   CWE: CWE-502 (https://cwe.mitre.org/data/definitions/502.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b301-pickle
+   Location: C:\Users\hp\.gemini\antigravity\scratch\cybersecurity-projects\02-secure-coding-review\vulnerable_app\utils.py:19:11
+18	    raw = base64.b64decode(encoded_blob)
+19	    return pickle.loads(raw)
+20	
+
+--------------------------------------------------
+>> Issue: [B310:blacklist] Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected.
+   Severity: Medium   Confidence: High
+   CWE: CWE-22 (https://cwe.mitre.org/data/definitions/22.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b310-urllib-urlopen
+   Location: C:\Users\hp\.gemini\antigravity\scratch\cybersecurity-projects\02-secure-coding-review\vulnerable_app\utils.py:24:10
+23	    # SSRF: fetches any user-supplied URL including loopback or internal hosts.
+24	    req = urllib.request.urlopen(vendor_url, timeout=5)
+25	    return req.read(2048).decode("utf-8", errors="replace")
+
+--------------------------------------------------
+>> Issue: [B314:blacklist] Using xml.etree.ElementTree.fromstring to parse untrusted XML data is known to be vulnerable to XML attacks. Replace xml.etree.ElementTree.fromstring with its defusedxml equivalent function or make sure defusedxml.defuse_stdlib() is called
+   Severity: Medium   Confidence: High
+   CWE: CWE-20 (https://cwe.mitre.org/data/definitions/20.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b313-b320-xml-bad-elementtree
+   Location: C:\Users\hp\.gemini\antigravity\scratch\cybersecurity-projects\02-secure-coding-review\vulnerable_app\utils.py:30:11
+29	    # Standard ElementTree parser without external entity protections.
+30	    root = ET.fromstring(xml_text)
+31	    return {
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 244
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 6
+		Medium: 6
+		High: 5
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 2
+		Medium: 3
+		High: 12
+Files skipped (0):
