@@ -1,0 +1,3 @@
+Invoice #2088
+Employee: Bilal Ahmed
+Amount: PKR 14,200
