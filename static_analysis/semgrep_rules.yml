@@ -1,0 +1,91 @@
+rules:
+  - id: northgate-flask-sqli-fstring
+    languages: [python]
+    severity: ERROR
+    message: SQL query built with an f-string. Use parameterized placeholders (?) instead.
+    patterns:
+      - pattern: $CONN.execute(f"...")
+      - metavariable-regex:
+          metavariable: $CONN
+          regex: ".*(conn|cur|cursor|db).*"
+    metadata:
+      cwe: CWE-89
+      owasp: A03:2021-Injection
+
+  - id: northgate-flask-reflected-xss
+    languages: [python]
+    severity: ERROR
+    message: Untrusted value interpolated directly into render_template_string HTML. Pass variables via template context.
+    pattern: render_template_string(f"...")
+    metadata:
+      cwe: CWE-79
+      owasp: A03:2021-Injection
+
+  - id: northgate-subprocess-shell-true
+    languages: [python]
+    severity: ERROR
+    message: Subprocess invoked with shell=True enables OS command injection when input reaches the command string.
+    pattern: subprocess.Popen(..., shell=True, ...)
+    metadata:
+      cwe: CWE-78
+      owasp: A03:2021-Injection
+
+  - id: northgate-unsafe-pickle-loads
+    languages: [python]
+    severity: ERROR
+    message: pickle.loads on untrusted data permits arbitrary code execution. Use JSON with schema validation.
+    pattern: pickle.loads(...)
+    metadata:
+      cwe: CWE-502
+      owasp: A08:2021-Software-and-Data-Integrity-Failures
+
+  - id: northgate-ssrf-urlopen
+    languages: [python]
+    severity: WARNING
+    message: urllib.request.urlopen called without explicit scheme/host/IP allowlist validation.
+    pattern: urllib.request.urlopen($URL, ...)
+    metadata:
+      cwe: CWE-918
+      owasp: A10:2021-Server-Side-Request-Forgery
+
+  - id: northgate-insecure-session-cookie
+    languages: [python]
+    severity: WARNING
+    message: Session cookie set without HttpOnly, Secure, and SameSite flags.
+    pattern-either:
+      - pattern: $RESP.set_cookie("session_id", $TOK)
+      - pattern: $RESP.set_cookie("session_id", $TOK, httponly=False, ...)
+    metadata:
+      cwe: CWE-614
+      owasp: A05:2021-Security-Misconfiguration
+
+  - id: northgate-weak-prng-token
+    languages: [python]
+    severity: WARNING
+    message: random.choice used for security token generation. Replace with secrets.token_urlsafe.
+    pattern: random.choice(...)
+    metadata:
+      cwe: CWE-338
+      owasp: A02:2021-Cryptographic-Failures
+
+  - id: northgate-path-traversal-send-file
+    languages: [python]
+    severity: ERROR
+    message: send_file served directly from os.path.join without realpath and commonpath boundary checks.
+    patterns:
+      - pattern: |
+          $PATH = os.path.join($BASE, $USER_INPUT)
+          ...
+          send_file($PATH, ...)
+    metadata:
+      cwe: CWE-22
+      owasp: A01:2021-Broken-Access-Control
+
+  - id: northgate-flask-debug-enabled
+    languages: [python]
+    severity: WARNING
+    message: Flask application runs with debug mode enabled, exposing the interactive debugger.
+    pattern: app.run(..., debug=True, ...)
+    metadata:
+      cwe: CWE-489
+      owasp: A05:2021-Security-Misconfiguration
